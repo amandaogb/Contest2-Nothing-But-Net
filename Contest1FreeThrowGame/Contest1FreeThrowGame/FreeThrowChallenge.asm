@@ -134,18 +134,22 @@ GetAngle ENDP
 ; Create procedure to check if shot is made or missed
 CheckShot PROC
     ;Check shooting angle
-    cmp shootingAngle, 40
+    mov eax, shootingAngle
+    sub eax, targetAngle
+    cmp eax, -5
     jl Missed
-    cmp shootingAngle, 50
+    cmp eax, 5
     jg Missed
     
     ;Check shooting power
-    cmp shootingPower, 5
+    mov eax, shootingPower
+    sub eax, targetPower
+    cmp eax, -1
     jl Missed
-    cmp shootingPower, 7
-    jg Missed
+    cmp eax, 1
+    jg Missed 
 
-    ;Increase the    score if the shot is made
+    ;Increase the score if the shot is made
     inc score
     mov edx, OFFSET madeMsg
     jmp ShowResult

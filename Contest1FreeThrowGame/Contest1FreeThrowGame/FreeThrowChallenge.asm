@@ -48,8 +48,10 @@ hoop6 BYTE "     /|\ o               \/      |", 0
 hoop7 BYTE "      |                          |", 0
 hoop8 BYTE "     / \                         |", 0
 hoop9 BYTE "    /   \                     ___|___", 0
+courtFloor BYTE "______________________________________", 0
 
-
+;Live scoreboard message
+liveScoreMsg BYTE "Current Score: ", 0
 
 .code
 
@@ -167,20 +169,30 @@ ShowFinalScore PROC
     ret
 ShowFinalScore ENDP
 
-DrawHoop PROC USES eax ecx edx
+;Draw the 'basketball court'
+DrawCourt PROC USES eax ecx edx
     mov edx, OFFSET hoop1
-    mov ecx, 9
+    mov ecx, 10
 
-DrawHoopLoop:
+DrawCourtLoop:
     call WriteString
     call Crlf
     INVOKE Str_length, edx
     add edx, eax
     inc edx
-    loop DrawHoopLoop
+    loop DrawCourtLoop
     ret
-DrawHoop ENDP
+DrawCourt ENDP
 
+;Display current score
+ShowScoreBoard PROC USES eax edx
+    mov edx, OFFSET liveScoreMsg
+    call WriteString
+    mov eax, score
+    call WriteDec
+    call Crlf
+    ret
+ShowScoreBoard ENDP
 
 ;MAIN
 main PROC
@@ -222,8 +234,9 @@ ShotLoop:
     call WriteDec
     call Crlf
 
-    ;Call draw hoop procedure to display the basketball hoop
-    call DrawHoop 
+    ;Call draw court procedure to display the basketball court
+    call ShowScoreBoard
+    call DrawCourt 
     call Crlf
 
     ;Call shooting power procedure

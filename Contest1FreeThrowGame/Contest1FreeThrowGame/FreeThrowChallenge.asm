@@ -56,6 +56,8 @@ liveScoreMsg BYTE "Current Score: ", 0
 ;Random shooting conditions
 targetPower DWORD ?
 targetAngle DWORD ?
+targetPowerMsg BYTE "Target Power: ", 0
+targetAngleMsg BYTE "Target Angle: ", 0
 
 .code
 
@@ -220,6 +222,21 @@ GenerateAngle PROC uses eax
     ret
 GenerateAngle ENDP
 
+;Display randomized shooting targets
+ShowTargets PROC USES eax edx
+    mov edx, OFFSET targetPowerMsg
+    call WriteString
+    mov eax, targetPower
+    call WriteDec
+    call Crlf
+    mov edx, OFFSET targetAngleMsg
+    call WriteString
+    mov eax, targetAngle
+    call WriteDec
+    call Crlf
+    ret
+ShowTargets ENDP
+
 ;MAIN
 main PROC
     call Clrscr
@@ -266,6 +283,8 @@ ShotLoop:
     call GenerateAngle
     call ShowScoreBoard
     call DrawCourt 
+    call Crlf
+    call ShowTargets
     call Crlf
 
     ;Call shooting power procedure

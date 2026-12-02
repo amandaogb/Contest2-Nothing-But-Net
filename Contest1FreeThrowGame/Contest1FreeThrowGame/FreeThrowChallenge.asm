@@ -19,6 +19,7 @@ shootingAngle DWORD ?
 menuMsg BYTE "1. Start Game", 13,10, "2. Exit", 0 
 choiceMsg BYTE "Enter your choice: ", 0
 menuChoice DWORD ?
+invalidMenuMsg BYTE "Invalid choice! Please enter 1 or 2.", 0
 
 ;Shot made/missed messages
 madeMsg BYTE "SHOT MADE!", 0
@@ -42,14 +43,28 @@ invalidAngleMsg BYTE "Invalid angle! Please enter a number from 1 to 90.", 0
 
 ; Create procedure to display main menu
 ShowMenu PROC
+MenuInput: 
     mov edx, OFFSET menuMsg
     call WriteString
     call Crlf
     mov edx, OFFSET choiceMsg
     call WriteString
     call ReadInt
+
+    ;Validate menu choice
+    jo InvalidMenu
+    cmp eax, 1
+    jl InvalidMenu
+    cmp eax, 2
+    jg InvalidMenu
+
     mov menuChoice, eax
     ret
+InvalidMenu:
+    mov edx, OFFSET invalidMenuMsg
+    call WriteString
+    call Crlf
+    jmp MenuInput
 ShowMenu ENDP
 
 ; Create procedure to get shooting power

@@ -53,6 +53,9 @@ courtFloor BYTE "______________________________________", 0
 ;Live scoreboard message
 liveScoreMsg BYTE "Current Score: ", 0
 
+;Random shooting conditions
+targetPower Dword ?
+
 .code
 
 ; Create procedure to display main menu
@@ -194,9 +197,19 @@ ShowScoreBoard PROC USES eax edx
     ret
 ShowScoreBoard ENDP
 
+;Generate random target power
+GeneratePower PROC USES eax
+    mov eax, 6
+    call RandomRange
+    add eax, 3
+    mov targetPower, eax
+    ret
+GeneratePower ENDP
+
 ;MAIN
 main PROC
     call Clrscr
+    call Randomize
 
     ;Set title color
     mov eax, yellow
@@ -235,6 +248,7 @@ ShotLoop:
     call Crlf
 
     ;Call draw court procedure to display the basketball court
+    call GeneratePower
     call ShowScoreBoard
     call DrawCourt 
     call Crlf

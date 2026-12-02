@@ -50,7 +50,6 @@ hoop8 BYTE "                                 |", 0
 hoop9 BYTE "                              ___|___", 0 
 
 
-
 .code
 
 ; Create procedure to display main menu
@@ -167,6 +166,21 @@ ShowFinalScore PROC
     ret
 ShowFinalScore ENDP
 
+DrawHoop PROC USES eax ecx edx
+    mov edx, OFFSET hoop1
+    mov ecx, 9
+
+DrawHoopLoop:
+    call WriteString
+    call Crlf
+    INVOKE Str_length, edx
+    add edx, eax
+    inc edx
+    loop DrawHoopLoop
+    ret
+DrawHoop ENDP
+
+
 ;MAIN
 main PROC
     call Clrscr
@@ -205,6 +219,10 @@ ShotLoop:
     call WriteString
     mov eax, shotNumber
     call WriteDec
+    call Crlf
+
+    ;Call draw hoop procedure to display the basketball hoop
+    call DrawHoop 
     call Crlf
 
     ;Call shooting power procedure

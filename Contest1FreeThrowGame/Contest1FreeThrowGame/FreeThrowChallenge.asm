@@ -142,6 +142,12 @@ ShowFinalScore ENDP
 
 ;MAIN
 main PROC
+    call Clrscr
+
+    ;Set title color
+    mov eax, yellow
+    call SetTextColor
+
     ;Display game title
 	mov edx, OFFSET titleMsg
 	call WriteString
@@ -151,6 +157,10 @@ main PROC
     call WriteString
     call Crlf
 	
+    ;Restore back to the default color
+    mov eax, white
+    call SetTextColor
+    call Crlf
 
     ;Call Main Menu Procedure
     call ShowMenu

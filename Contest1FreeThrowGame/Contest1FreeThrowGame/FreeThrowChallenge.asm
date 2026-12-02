@@ -39,15 +39,15 @@ invalidPowerMsg BYTE "Invalid power! Please enter a number from 1 to 10", 0
 invalidAngleMsg BYTE "Invalid angle! Please enter a number from 1 to 90.", 0
 
 ;Basketball hoop graphics
-hoop1 BYTE "                         +-------+", 0
-hoop2 BYTE "                         |       |", 0
-hoop3 BYTE "                         +-------+", 0
-hoop4 BYTE "                       O======   |", 0
-hoop5 BYTE "                        \  /     |", 0
-hoop6 BYTE "                         \/      |", 0
-hoop7 BYTE "                                 |", 0
-hoop8 BYTE "                                 |", 0
-hoop9 BYTE "                              ___|___", 0
+hoop1 BYTE "                         +-------+", 0 
+hoop2 BYTE "                         |       |", 0 
+hoop3 BYTE "                         +-------+", 0 
+hoop4 BYTE "                       O======   |", 0 
+hoop5 BYTE "                        \  /     |", 0 
+hoop6 BYTE "                         \/      |", 0 
+hoop7 BYTE "                                 |", 0 
+hoop8 BYTE "                                 |", 0 
+hoop9 BYTE "                              ___|___", 0 
 
 
 

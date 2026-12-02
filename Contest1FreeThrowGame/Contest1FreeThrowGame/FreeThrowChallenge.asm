@@ -54,7 +54,8 @@ courtFloor BYTE "______________________________________", 0
 liveScoreMsg BYTE "Current Score: ", 0
 
 ;Random shooting conditions
-targetPower Dword ?
+targetPower DWORD ?
+targetAngle DWORD ?
 
 .code
 
@@ -206,6 +207,15 @@ GeneratePower PROC USES eax
     ret
 GeneratePower ENDP
 
+;Generate random target abgke
+GenerateAngle PROC uses eax
+    mov eax, 41
+    call RandomRange
+    add eax, 25
+    mov targetAngle, eax
+    ret
+GenerateAngle ENDP
+
 ;MAIN
 main PROC
     call Clrscr
@@ -249,6 +259,7 @@ ShotLoop:
 
     ;Call draw court procedure to display the basketball court
     call GeneratePower
+    call GenerateAngle
     call ShowScoreBoard
     call DrawCourt 
     call Crlf

@@ -3,7 +3,8 @@ INCLUDE Irvine32.inc
 .data
 
 ;Game Title
-titleMsg BYTE "===== FREE THROW CHALLENGE!!! =====", 0
+titleMsg BYTE "===== NOTHING BUT NET !!! =====", 0
+subtitleMsg BYTE "Basketball Arcade Challenge", 0
 
 ;Shooting Power Input
 promptMsg BYTE "Please enter your shooting power (1-10): ", 0
@@ -145,6 +146,10 @@ main PROC
 	mov edx, OFFSET titleMsg
 	call WriteString
 	call Crlf
+
+    mov edx, OFFSET subtitleMsg
+    call WriteString
+    call Crlf
 	
 
     ;Call Main Menu Procedure

@@ -147,15 +147,21 @@ CheckShot PROC
 
     ;Increase the score if the shot is made
     inc score
+    mov eax, lightGreen
+    call SetTextColor
     mov edx, OFFSET madeMsg
     jmp ShowResult
 
 Missed:
+    mov eax, lightRed
+    call SetTextColor
     mov edx, OFFSET missedMsg
 
 ShowResult:
     call WriteString
     call Crlf
+    mov eax, white
+    call SetTextColor
     ret
 CheckShot ENDP
 

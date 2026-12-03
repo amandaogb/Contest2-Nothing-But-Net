@@ -286,9 +286,24 @@ DrawAngleMeter PROC USES eax edx
     call WriteDec
     mov edx, OFFSET degreeMsg
     call WriteString
-    call Crlf
     ret
 DrawAngleMeter ENDP
+
+;Automatically move the angle meter
+MoveAngleMeter PROC USES eax
+    mov meterAngle, 5
+MoveAngleLoop:
+    mov al, 13
+    call WriteChar
+    call DrawAngleMeter
+    mov eax, 100
+    call Delay
+    add meterAngle, 5
+    cmp meterAngle, 90
+    jle MoveAngleLoop
+    call Crlf
+    ret
+MoveAngleMeter ENDP
 
 ;MAIN
 main PROC
@@ -347,7 +362,7 @@ ShotLoop:
 
     ;Call shooting angle procedure
 
-    call DrawAngleMeter
+    call MoveAngleMeter
     call GetAngle
     call Crlf
 

@@ -83,4 +83,10 @@ Select start game and enter your shooting power and angle each time
 9. The game continues for five shooting attempts.
 10. After five attempts, the final score is displayed.
 
+## Future Improvements
 
+- Different difficulty levels
+- Basketball animation integrated into the court
+- Option to play again
+- Perfect shot and streak bonuses
+- Additional shooting attempts

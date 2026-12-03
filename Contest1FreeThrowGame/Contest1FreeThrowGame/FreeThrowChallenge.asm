@@ -5,6 +5,7 @@ INCLUDE Irvine32.inc
 ;Game Title
 titleMsg BYTE "===== NOTHING BUT NET !!! =====", 0
 subtitleMsg BYTE "Basketball Arcade Challenge", 0
+continueMsg BYTE "Press any key to continue...", 0
 
 ;Shooting Power Input
 promptMsg BYTE "Please enter your shooting power (1-10): ", 0
@@ -380,6 +381,17 @@ main PROC
 
 ; Create the loop for 5 shooting attempts
 ShotLoop:
+    ;Display game title
+    call Clrscr
+    mov eax, yellow
+    call SetTextColor
+    mov edx, OFFSET titleMsg
+    call WriteString
+    call Crlf
+    mov eax, white
+    call SetTextColor
+    call Crlf
+
     ;Display the current shot number
     mov edx, OFFSET shotNumberMsg
     call WriteString
@@ -410,6 +422,13 @@ ShotLoop:
     ;Call shot calculation procedure
     call AnimateShot
     call CheckShot
+
+    ;Wait before moving to the next shot
+    call Crlf
+    mov edx, OFFSET continueMsg
+    call WriteString
+    call ReadChar
+    call Crlf
 
     ;Move to the next shot and repeat for 5 times 
     inc ShotNumber

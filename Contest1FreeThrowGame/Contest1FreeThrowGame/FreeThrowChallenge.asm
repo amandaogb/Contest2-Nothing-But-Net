@@ -68,7 +68,7 @@ selectedPowerMsg BYTE "Selected Power: ", 0
 ;Angle meter variables
 meterAngle DWORD 1
 angleMeterMsg BYTE "Angle Meter: ", 0
-degreeMsg BYTE " degrees", 0
+degreeMsg BYTE " degrees ", 0
 stopAngleMsg BYTE "Press SPACE to stop the angle meter", 0
 selectedAngleMsg BYTE "Selected Angle: ", 0
 
@@ -284,13 +284,14 @@ DrawAngleMeter ENDP
 ;Automatically move the angle meter
 MoveAngleMeter PROC USES eax edx
     mov edx, OFFSET stopAngleMsg
+    call WriteString
     call Crlf
     mov meterAngle, 5
 MoveAngleLoop:
     mov al, 13
     call WriteChar
     call DrawAngleMeter
-    mov eax, 100
+    mov eax, 250
     call Delay
     call ReadKey
     jz ContinueAngle
@@ -301,7 +302,6 @@ ContinueAngle:
     cmp meterAngle, 90
     jle MoveAngleLoop
     mov meterAngle, 5
-    call Crlf
     jmp MoveAngleLoop
 StopAngle:
     call Crlf

@@ -69,8 +69,9 @@ selectedPowerMsg BYTE "Selected Power: ", 0
 ;Angle meter variables
 meterAngle DWORD 1
 angleMeterMsg BYTE "Angle Meter: ", 0
-degreeMsg BYTE " degrees", 0
+degreeMsg BYTE " degrees ", 0
 stopAngleMsg BYTE "Press SPACE to stop the angle meter", 0
+selectedAngleMsg BYTE "Selected Angle: ", 0
 
 .code
 
@@ -115,25 +116,15 @@ GetPower ENDP
 
 ; Create procedure to get shooting angle
 GetAngle PROC
-GetAngleInput:
-    mov edx, OFFSET angleMsg
-    call WriteString
-    call ReadInt
-
-    ;Angle validation 
-    cmp eax, 1
-    jl InvalidAngle
-    cmp eax, 90
-    jg InvalidAngle
-
+    mov eax, meterAngle
     mov shootingAngle, eax
-    ret
-
-InvalidAngle:
-    mov edx, OFFSET invalidAngleMsg
+    
+    mov edx, OFFSET selectedAngleMsg
     call WriteString
+    mov eax, shootingAngle
+    call WriteDec
     call Crlf
-    jmp GetAngleInput
+    ret
 GetAngle ENDP
 
 ; Create procedure to check if shot is made or missed
@@ -303,13 +294,14 @@ DrawAngleMeter ENDP
 ;Automatically move the angle meter
 MoveAngleMeter PROC USES eax edx
     mov edx, OFFSET stopAngleMsg
+    call WriteString
     call Crlf
     mov meterAngle, 5
 MoveAngleLoop:
     mov al, 13
     call WriteChar
     call DrawAngleMeter
-    mov eax, 100
+    mov eax, 250
     call Delay
     call ReadKey
     jz ContinueAngle
@@ -320,7 +312,6 @@ ContinueAngle:
     cmp meterAngle, 90
     jle MoveAngleLoop
     mov meterAngle, 5
-    call Crlf
     jmp MoveAngleLoop
 StopAngle:
     call Crlf

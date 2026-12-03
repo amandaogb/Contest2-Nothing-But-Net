@@ -63,6 +63,7 @@ targetAngleMsg BYTE "Target Angle: ", 0
 meterPower DWORD 1
 powerMeterMsg BYTE "Power Meter: ", 0
 meterBlock BYTE "#", 0
+stopPowerMsg BYTE "Press SPACE to stop the power meter!", 0
 
 .code
 
@@ -255,7 +256,10 @@ PowerMeterLoop:
 DrawPowerMeter ENDP
 
 ;Automatically move the power meter
-MovePowerMeter PROC USES eax
+MovePowerMeter PROC USES eax edx
+    mov edx, OFFSET stopPowerMsg
+    call WriteString
+    call Crlf
     mov meterPower, 1
 MovePowerLoop:
     mov al, 13
@@ -263,12 +267,22 @@ MovePowerLoop:
     call DrawPowerMeter
     mov eax, 150
     call Delay
+    call ReadKey
+    jz ContinuePower
+    cmp al, 20h
+    je StopPower
+ContinuePower:
     inc meterPower
     cmp meterPower, 10
     jle MovePowerLoop
+    mov meterPower, 1
+    call Crlf
+    jmp MovePowerLoop
+StopPower:
     call Crlf
     ret
 MovePowerMeter ENDP
+
 
 ;MAIN
 main PROC

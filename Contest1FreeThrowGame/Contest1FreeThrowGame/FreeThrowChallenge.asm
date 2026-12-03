@@ -73,6 +73,12 @@ degreeMsg BYTE " degrees ", 0
 stopAngleMsg BYTE "Press SPACE to stop the angle meter", 0
 selectedAngleMsg BYTE "Selected Angle: ", 0
 
+;Basketball animation frames
+shotFrame1 BYTE "o                         [HOOP]", 0
+shotFrame2 BYTE "        o                 [HOOP]", 0
+shotFrame3 BYTE "                o         [HOOP]", 0
+shotFrame4 BYTE "                        o [HOOP]", 0
+
 .code
 
 ; Create procedure to display main menu
@@ -324,6 +330,22 @@ StopAngle:
     ret
 MoveAngleMeter ENDP
 
+;Animate basketball moving toward hoop
+AnimateShot PROC USES eax ecx edx
+    mov edx, OFFSET shotFrame1
+    mov ecx, 4
+AnimateLoop:
+    mov al, 13
+    call WriteChar
+    call WriteString
+    mov eax, 200
+    call Delay
+    add edx, SIZEOF shotFrame1
+    loop AnimateLoop
+    call Crlf
+    ret
+AnimateShot ENDP
+
 ;MAIN
 main PROC
     call Clrscr
@@ -386,6 +408,7 @@ ShotLoop:
     call Crlf
 
     ;Call shot calculation procedure
+    call AnimateShot
     call CheckShot
 
     ;Move to the next shot and repeat for 5 times 

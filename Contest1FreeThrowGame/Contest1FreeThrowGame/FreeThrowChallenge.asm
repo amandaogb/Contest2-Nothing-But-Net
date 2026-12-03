@@ -64,6 +64,7 @@ meterPower DWORD 1
 powerMeterMsg BYTE "Power Meter: ", 0
 meterBlock BYTE "#", 0
 stopPowerMsg BYTE "Press SPACE to stop the power meter!", 0
+selectedPowerMsg BYTE "Selected Power: ", 0
 
 .code
 
@@ -95,25 +96,15 @@ ShowMenu ENDP
 
 ; Create procedure to get shooting power
 GetPower PROC
-GetPowerInput: ;come back here if the number is invalid 
-    mov edx, OFFSET promptMsg ;get the power question
+    mov eax, meterPower
+    mov shootingPower, eax
+
+    mov edx, OFFSET selectedPowerMsg
     call WriteString
-    call ReadInt
-
-    ;check if number is between 1 and 10
-    cmp eax, 1 
-    jl InvalidPower ;if less than 1, invalid
-    cmp eax, 10
-    jg InvalidPower ;if more than 10, invalid
-
-    mov shootingPower, eax ;save the number that is in the range
-    ret
-
-    InvalidPower:
-    mov edx, OFFSET invalidPowerMsg ;the error message
-    call WriteString
+    mov eax, shootingPower
+    call WriteDec
     call Crlf
-    jmp GetPowerInput ;ask for power again
+    ret
 GetPower ENDP
 
 ; Create procedure to get shooting angle

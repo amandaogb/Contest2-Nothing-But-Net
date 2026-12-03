@@ -251,9 +251,24 @@ DrawPowerMeter PROC USES eax ecx edx
 PowerMeterLoop:
     call WriteString
     loop PowerMeterLoop
-    call Crlf
     ret
 DrawPowerMeter ENDP
+
+;Automatically move the power meter
+MovePowerMeter PROC USES eax
+    mov meterPower, 1
+MovePowerLoop:
+    mov al, 13
+    call WriteChar
+    call DrawPowerMeter
+    mov eax, 150
+    call Delay
+    inc meterPower
+    cmp meterPower, 10
+    jle MovePowerLoop
+    call Crlf
+    ret
+MovePowerMeter ENDP
 
 ;MAIN
 main PROC
@@ -304,7 +319,7 @@ ShotLoop:
     call Crlf
     call ShowTargets
     call Crlf
-    call DrawPowerMeter
+    call MovePowerMeter
 
     ;Call shooting power procedure
     call GetPower

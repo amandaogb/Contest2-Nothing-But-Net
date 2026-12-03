@@ -65,6 +65,10 @@ powerMeterMsg BYTE "Power Meter: ", 0
 meterBlock BYTE "#", 0
 stopPowerMsg BYTE "Press SPACE to stop the power meter!", 0
 selectedPowerMsg BYTE "Selected Power: ", 0
+;Angle meter variables
+meterAngle DWORD 1
+angleMeterMsg BYTE "Angle Meter: ", 0
+degreeMsg BYTE " degrees", 0
 
 .code
 
@@ -274,6 +278,17 @@ StopPower:
     ret
 MovePowerMeter ENDP
 
+;Display current angle meter
+DrawAngleMeter PROC USES eax edx
+    mov edx, OFFSET angleMeterMsg
+    call WriteString
+    mov eax, meterAngle
+    call WriteDec
+    mov edx, OFFSET degreeMsg
+    call WriteString
+    call Crlf
+    ret
+DrawAngleMeter ENDP
 
 ;MAIN
 main PROC
@@ -331,6 +346,8 @@ ShotLoop:
     call Crlf
 
     ;Call shooting angle procedure
+
+    call DrawAngleMeter
     call GetAngle
     call Crlf
 

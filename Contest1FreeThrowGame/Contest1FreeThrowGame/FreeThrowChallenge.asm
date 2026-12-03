@@ -8,11 +8,9 @@ subtitleMsg BYTE "Basketball Arcade Challenge", 0
 continueMsg BYTE "Press any key to continue...", 0
 
 ;Shooting Power Input
-promptMsg BYTE "Please enter your shooting power (1-10): ", 0
 shootingPower DWORD ?
 
 ;Shooting Angle Input
-angleMsg BYTE "Please enter your shooting angle (1-90): ", 0
 shootingAngle DWORD ?
 
 
@@ -35,9 +33,6 @@ shotNumberMsg BYTE "Shot Number: ", 0
 finalMsg BYTE "GAME OVER! Final Score: ", 0
 outOfMsg BYTE " out of 5", 0
 
-;Invalid Power/Angle Messages
-invalidPowerMsg BYTE "Invalid power! Please enter a number from 1 to 10", 0
-invalidAngleMsg BYTE "Invalid angle! Please enter a number from 1 to 90.", 0
 
 ;Basketball hoop graphics
 hoop1 BYTE "                         +-------+", 0
@@ -60,7 +55,7 @@ targetAngle DWORD ?
 targetPowerMsg BYTE "Target Power: ", 0
 targetAngleMsg BYTE "Target Angle: ", 0
 
-;Power meter vaiables
+;Power meter variables
 meterPower DWORD 1
 powerMeterMsg BYTE "Power Meter: [", 0
 meterBlock BYTE "##", 0
@@ -136,7 +131,7 @@ GetAngle ENDP
 
 ; Create procedure to check if shot is made or missed
 CheckShot PROC
-    ;Check shooting angle
+    ;Check if selected angle is within 5 degrees of target
     mov eax, shootingAngle
     sub eax, targetAngle
     cmp eax, -5
@@ -144,7 +139,7 @@ CheckShot PROC
     cmp eax, 5
     jg Missed
     
-    ;Check shooting power
+    ;Check if selected power is within 1 unit of target
     mov eax, shootingPower
     sub eax, targetPower
     cmp eax, -1
@@ -194,9 +189,9 @@ DrawCourt PROC USES eax ecx edx
 DrawCourtLoop:
     call WriteString
     call Crlf
-    INVOKE Str_length, edx
-    add edx, eax
-    inc edx
+    INVOKE Str_length, edx  ;Get length of current court row
+    add edx, eax            ;Advance to the null terminator
+    inc edx                 ;Move to the next court row
     loop DrawCourtLoop
     ret
 DrawCourt ENDP
@@ -213,18 +208,18 @@ ShowScoreBoard ENDP
 
 ;Generate random target power
 GeneratePower PROC USES eax
-    mov eax, 6
+    mov eax, 6              ;Generate a value from 0 to 5
     call RandomRange
-    add eax, 3
+    add eax, 3              ;Shift the range to 3 through 8
     mov targetPower, eax
     ret
 GeneratePower ENDP
 
-;Generate random target abgke
-GenerateAngle PROC uses eax
-    mov eax, 41
+;Generate random target angle
+GenerateAngle PROC USES eax
+    mov eax, 41             ;Generate a value from 0 to 40
     call RandomRange
-    add eax, 25
+    add eax, 25             ;Shift the range to 25 through 65
     mov targetAngle, eax
     ret
 GenerateAngle ENDP
@@ -254,8 +249,8 @@ PowerMeterLoop:
     call WriteString
     loop PowerMeterLoop
     mov ecx, 10
-    sub ecx, meterPower
-    jz EndMeter
+    sub ecx, meterPower     ;Calculate remaining empty blocks
+    jz EndMeter             ;Skip empty blocks if meter is full
     mov edx, OFFSET emptyBlock
 EmptyMeterLoop:
     call WriteString
@@ -273,10 +268,10 @@ MovePowerMeter PROC USES eax edx
     call Crlf
     mov meterPower, 1
 MovePowerLoop:
-    mov al, 13
+    mov al, 13              ;Return cursor to start of line
     call WriteChar
     call DrawPowerMeter
-    mov eax, 250
+    mov eax, 250            ;Delay for 250 milliseconds
     call Delay
     call ReadKey
     jz ContinuePower

@@ -61,8 +61,9 @@ targetAngleMsg BYTE "Target Angle: ", 0
 
 ;Power meter vaiables
 meterPower DWORD 1
-powerMeterMsg BYTE "Power Meter: ", 0
-meterBlock BYTE "#", 0
+powerMeterMsg BYTE "Power Meter: [", 0
+meterBlock BYTE "##", 0
+emptyBlock BYTE "--", 0
 stopPowerMsg BYTE "Press SPACE to stop the power meter!", 0
 selectedPowerMsg BYTE "Selected Power: ", 0
 ;Angle meter variables
@@ -248,6 +249,16 @@ DrawPowerMeter PROC USES eax ecx edx
 PowerMeterLoop:
     call WriteString
     loop PowerMeterLoop
+    mov ecx, 10
+    sub ecx, meterPower
+    jz EndMeter
+    mov edx, OFFSET emptyBlock
+EmptyMeterLoop:
+    call WriteString
+    loop EmptyMeterLoop
+EndMeter:
+    mov al, ']'
+    call WriteChar
     ret
 DrawPowerMeter ENDP
 
@@ -261,7 +272,7 @@ MovePowerLoop:
     mov al, 13
     call WriteChar
     call DrawPowerMeter
-    mov eax, 150
+    mov eax, 250
     call Delay
     call ReadKey
     jz ContinuePower
@@ -272,7 +283,6 @@ ContinuePower:
     cmp meterPower, 10
     jle MovePowerLoop
     mov meterPower, 1
-    call Crlf
     jmp MovePowerLoop
 StopPower:
     call Crlf

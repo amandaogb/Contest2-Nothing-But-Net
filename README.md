@@ -1,5 +1,5 @@
-# ComputerArchContest1
-Computer Arch and Assembly Contest 1
+# ComputerArchContest2
+Computer Arch and Assembly Contest 2
 
 ## Project Overview
 We decided to expand our Contest 1 Basketball Free Throw Game into a more interactive basketball arcade game called Nothing But Net. We developed this game using x86 Assembly Language (MASM) and the Irvine32 library.

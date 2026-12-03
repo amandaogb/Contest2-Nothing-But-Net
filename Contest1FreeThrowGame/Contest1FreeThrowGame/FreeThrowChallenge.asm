@@ -273,9 +273,9 @@ MovePowerLoop:
     call DrawPowerMeter
     mov eax, 250            ;Delay for 250 milliseconds
     call Delay
-    call ReadKey
-    jz ContinuePower
-    cmp al, 20h
+    call ReadKey            ;Check for keyboard input
+    jz ContinuePower        ;Continue if no key was pressed 
+    cmp al, 20h             ;Check ASCII value for spacebar
     je StopPower
 ContinuePower:
     inc meterPower
@@ -311,9 +311,9 @@ MoveAngleLoop:
     call DrawAngleMeter
     mov eax, 250
     call Delay
-    call ReadKey
-    jz ContinueAngle
-    cmp al, 20h
+    call ReadKey            ;Check for keyboard input
+    jz ContinueAngle        ;Continue if no key was pressed
+    cmp al, 20h             ;Check ASCII value for spacebar
     je StopAngle
 ContinueAngle:
     add meterAngle, 5
@@ -334,9 +334,9 @@ AnimateLoop:
     mov al, 13
     call WriteChar
     call WriteString
-    mov eax, 200
+    mov eax, 200                ;Display between frames
     call Delay
-    add edx, SIZEOF shotFrame1
+    add edx, SIZEOF shotFrame1  ;Advance to next frame
     loop AnimateLoop
     call Crlf
     ret
@@ -394,7 +394,7 @@ ShotLoop:
     call WriteDec
     call Crlf
 
-    ;Call draw court procedure to display the basketball court
+    ;Generate shooting targets and display court and scoreboard
     call GeneratePower
     call GenerateAngle
     call ShowScoreBoard
@@ -402,23 +402,22 @@ ShotLoop:
     call Crlf
     call ShowTargets
     call Crlf
-    call MovePowerMeter
 
-    ;Call shooting power procedure
+    ;Run power meter and save selected power
+    call MovePowerMeter
     call GetPower
     call Crlf
 
-    ;Call shooting angle procedure
-
+    ;Run angle meter and save selected angle
     call MoveAngleMeter
     call GetAngle
     call Crlf
 
-    ;Call shot calculation procedure
+    ;Animate the shot and calculate the result
     call AnimateShot
     call CheckShot
 
-    ;Wait before moving to the next shot
+    ;Wait for player inpit before continuing
     call Crlf
     mov edx, OFFSET continueMsg
     call WriteString

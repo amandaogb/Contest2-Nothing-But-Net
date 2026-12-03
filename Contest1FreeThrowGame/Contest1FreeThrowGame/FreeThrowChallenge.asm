@@ -59,6 +59,11 @@ targetAngle DWORD ?
 targetPowerMsg BYTE "Target Power: ", 0
 targetAngleMsg BYTE "Target Angle: ", 0
 
+;Power meter vaiables
+meterPower DWORD 1
+powerMeterMsg BYTE "Power Meter: ", 0
+meterBlock BYTE "#", 0
+
 .code
 
 ; Create procedure to display main menu
@@ -237,6 +242,19 @@ ShowTargets PROC USES eax edx
     ret
 ShowTargets ENDP
 
+;Display current power meter
+DrawPowerMeter PROC USES eax ecx edx
+    mov edx, OFFSET powerMeterMsg
+    call WriteString
+    mov ecx, meterPower
+    mov edx, OFFSET meterBlock
+PowerMeterLoop:
+    call WriteString
+    loop PowerMeterLoop
+    call Crlf
+    ret
+DrawPowerMeter ENDP
+
 ;MAIN
 main PROC
     call Clrscr
@@ -286,6 +304,7 @@ ShotLoop:
     call Crlf
     call ShowTargets
     call Crlf
+    call DrawPowerMeter
 
     ;Call shooting power procedure
     call GetPower

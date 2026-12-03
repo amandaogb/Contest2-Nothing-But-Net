@@ -70,6 +70,7 @@ meterAngle DWORD 1
 angleMeterMsg BYTE "Angle Meter: ", 0
 degreeMsg BYTE " degrees", 0
 stopAngleMsg BYTE "Press SPACE to stop the angle meter", 0
+selectedAngleMsg BYTE "Selected Angle: ", 0
 
 .code
 
@@ -114,25 +115,15 @@ GetPower ENDP
 
 ; Create procedure to get shooting angle
 GetAngle PROC
-GetAngleInput:
-    mov edx, OFFSET angleMsg
-    call WriteString
-    call ReadInt
-
-    ;Angle validation 
-    cmp eax, 1
-    jl InvalidAngle
-    cmp eax, 90
-    jg InvalidAngle
-
+    mov eax, meterAngle
     mov shootingAngle, eax
-    ret
-
-InvalidAngle:
-    mov edx, OFFSET invalidAngleMsg
+    
+    mov edx, OFFSET selectedAngleMsg
     call WriteString
+    mov eax, shootingAngle
+    call WriteDec
     call Crlf
-    jmp GetAngleInput
+    ret
 GetAngle ENDP
 
 ; Create procedure to check if shot is made or missed
